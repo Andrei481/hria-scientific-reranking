@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/runchu-tian/CoRank",
+  "commit": "3217d8d8c99764360254e050dabea8c95e6447ae",
+  "sha256_lf": {
+    "LICENSE": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241",
+    "src/api/embed_batched/contriver.py": "68ba0155a8c7a0d253c00c0c28263075cd1d1389148310965b059dcd605386b2",
+    "src/api/llm_batched/inference.py": "1089c6cf389c195f44abe789e87aa6d958af641891309789b0822ef0a67ff8a6",
+    "src/prerank/evaluator.py": "2fbba83a9d802134da9e56de39527dec6c30c82367baa0f8ce8b5cb4a3d2883e",
+    "src/ranker/util/doc_analysis.py": "0daa9fc393e916a464a50cab0328bb58e9ec6bdd51611a269322dfd6a14cc04e",
+    "src/reranker/llm_base.py": "de9d1f1dcee125379f6e147189e5edd1be6048b964fb24d1d2ef95a305a87c53"
+  }
+}
