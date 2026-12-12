@@ -7,6 +7,7 @@
     "src/api/llm_batched/inference.py": "1089c6cf389c195f44abe789e87aa6d958af641891309789b0822ef0a67ff8a6",
     "src/prerank/evaluator.py": "2fbba83a9d802134da9e56de39527dec6c30c82367baa0f8ce8b5cb4a3d2883e",
     "src/ranker/util/doc_analysis.py": "0daa9fc393e916a464a50cab0328bb58e9ec6bdd51611a269322dfd6a14cc04e",
-    "src/reranker/llm_base.py": "de9d1f1dcee125379f6e147189e5edd1be6048b964fb24d1d2ef95a305a87c53"
+    "src/reranker/llm_base.py": "de9d1f1dcee125379f6e147189e5edd1be6048b964fb24d1d2ef95a305a87c53",
+    "src/reranker/vanilla_llama8_reranker.py": "62b4a8dbb0dfef50a1bd742e0a6de21cf1b2d4f0cedb662a28bdcfcd7d1ab7b8"
   }
 }

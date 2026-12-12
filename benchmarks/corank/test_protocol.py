@@ -11,7 +11,7 @@ import numpy as np
 
 from features import BUNDLED, embed, extract, open_cache, upstream, validate
 from prepare import cases_for, digest, write_json
-from run import compact, infer, promote, run
+from run import infer, run
 from score import baseline_scores, check_stages, lit_metrics
 
 
@@ -20,11 +20,7 @@ class ProtocolTests(unittest.TestCase):
         root = upstream(BUNDLED)
         self.assertTrue((root / "LICENSE").is_file())
         self.assertTrue((root / "src/prerank/evaluator.py").is_file())
-
-    def test_partial_zero_based_order(self):
-        order, count = promote(["a", "b", "c"], "[2] > [2] > [99] > [0]")
-        self.assertEqual((order, count), (["c", "a", "b"], 2))
-        self.assertEqual(promote(["a", "b"], "unparseable"), (["a", "b"], 0))
+        self.assertTrue((root / "src/reranker/vanilla_llama8_reranker.py").is_file())
 
     def test_second_stage_cannot_change_shortlist(self):
         pool = [str(n) for n in range(25)]
@@ -43,11 +39,9 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(len(cases), 50)
         self.assertEqual(len({c["paper_id"] for c in cases}), 34)
 
-    def test_feature_selection_and_failure_markers(self):
+    def test_feature_failure_markers(self):
         a = dict(topic="topic", coarse_grained_category="coarse", fine_grained_category="fine",
                  sections=["near", "far"], keywords=["near", "far"])
-        vectors = {"near": np.array([1., 0.]), "far": np.array([0., 1.])}
-        self.assertEqual(compact("near", a, vectors.__getitem__), "coarse -> fine: topic -> near -> far, near")
         with self.assertRaises(ValueError):
             validate(dict(a, sections=["Error"]))
 
@@ -60,11 +54,13 @@ class ProtocolTests(unittest.TestCase):
         response = dict(choices=[dict(message={"content":"[1] > [0]"}, finish_reason="stop")],
                         usage=dict(prompt_tokens=27,completion_tokens=7))
         with patch("run.urlopen", return_value=BytesIO(json.dumps(response).encode())) as http:
-            result = infer(dict(model="fixture",temperature=.1,endpoint="http://localhost/v1"),
-                           "{query}\n{passages}", "q", ["first", "second"])
+            result = infer(dict(model="fixture", endpoint="http://localhost/v1",
+                                top_p=.95, max_tokens=500), "q\n[0] first\n[1] second", .1)
         request = http.call_args.args[0]
         self.assertEqual(request.full_url, "http://localhost/v1/chat/completions")
         payload = json.loads(request.data)
+        self.assertNotIn("seed", payload)
+        self.assertEqual((payload["temperature"], payload["top_p"], payload["max_tokens"]), (.1, .95, 500))
         self.assertEqual(payload["messages"], [dict(role="user",content="q\n[0] first\n[1] second")])
         self.assertEqual(result["usage"], response["usage"])
 
@@ -130,6 +126,9 @@ class ProtocolTests(unittest.TestCase):
                 run(args)
                 self.assertEqual(inference.call_count, 1)
             result = json.loads((args.out/"test.json").read_text())
+            coarse = json.loads((args.out/"coarse/test.json").read_text())
+            self.assertEqual(coarse["scores"]["2"], 25)
+            self.assertEqual(coarse["scores"]["1"], 24.5)
             check_stages(pool, result["coarse"], result["final"])
             self.assertEqual(result["final"][:3], ["0","1","2"])
             args.temperature = 0.

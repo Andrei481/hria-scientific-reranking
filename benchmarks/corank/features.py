@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 import random
 import sqlite3
 import subprocess
@@ -12,17 +13,23 @@ from pathlib import Path
 
 import numpy as np
 
-from prepare import PIN, digest, load_prepared, read_lines
+from prepare import PIN, ROOT, digest, load_prepared, read_lines
 
 
 BUNDLED = Path(__file__).resolve().parent / "vendor" / "corank"
 
 
 def upstream(path=None):
-    root = path if path is not None else BUNDLED.parents[1] / "work/upstream"
-    if path is None and not root.exists():
-        root = BUNDLED
-    root = root.resolve()
+    if path is None:
+        path = os.environ.get("CORANK_SRC")
+    if path is None:
+        work = Path(os.environ.get("CORANK_WORK", BUNDLED.parents[1] / "work"))
+        path = next((p for p in (work / "upstream", ROOT / "CoRank")
+                     if (p / "src/reranker/vanilla_llama8_reranker.py").is_file()), BUNDLED)
+    root = Path(path).resolve()
+    if not (root / "src/reranker/vanilla_llama8_reranker.py").is_file():
+        raise ValueError(f"Missing official Llama-8B ranker in {root}. Select a populated "
+                         "checkout at the pinned revision or the bundled vendor/corank directory.")
     if (root / ".git").exists():
         head = subprocess.check_output(["git", "-c", f"safe.directory={root.as_posix()}",
                                         "-C", str(root), "rev-parse", "HEAD"], text=True).strip()

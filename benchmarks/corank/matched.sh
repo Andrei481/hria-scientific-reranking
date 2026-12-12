@@ -5,8 +5,6 @@ kit="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 work="${CORANK_WORK:-$kit/work}"
 cpu="${CPU_PY:-python}"
 gpu="${GPU_PY:-python}"
-src="${CORANK_SRC:-$work/upstream}"
-if [[ -z "${CORANK_SRC:-}" && ! -d "$src" ]]; then src="$kit/vendor/corank"; fi
 action="${1:-}"
 dataset="${2:-litsearch}"
 case "$dataset" in
@@ -21,9 +19,9 @@ cache="$work/$tag.sqlite"
 runs="$work/$tag-runs"
 case "$action" in
     features)
-        "$gpu" "$kit/features.py" extract --prepared "$prepared" --cache "$cache" --upstream "$src" \
+        "$gpu" "$kit/features.py" extract --prepared "$prepared" --cache "$cache" \
             --model-dir "${QWEN_DIR:?set QWEN_DIR}" --batch-size "${FEATURE_BATCH:-32}" "${limit[@]}"
-        "$gpu" "$kit/features.py" embed --prepared "$prepared" --cache "$cache" --upstream "$src" \
+        "$gpu" "$kit/features.py" embed --prepared "$prepared" --cache "$cache" \
             --model-dir "${CONTRIEVER_DIR:?set CONTRIEVER_DIR}" "${limit[@]}"
         ;;
     serve)
@@ -32,7 +30,7 @@ case "$action" in
             --max-model-len "${CORANK_CONTEXT:-32768}" --generation-config vllm
         ;;
     rank)
-        "$cpu" "$kit/run.py" --prepared "$prepared" --cache "$cache" --upstream "$src" --out "$runs" \
+        "$cpu" "$kit/run.py" --prepared "$prepared" --cache "$cache" --out "$runs" \
             --endpoint "http://127.0.0.1:${CORANK_PORT:-8000}/v1" \
             --model-revision "${LLAMA_REVISION:-$(basename "${LLAMA_DIR:?set LLAMA_DIR}")}" "${limit[@]}"
         ;;
