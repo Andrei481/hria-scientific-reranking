@@ -2,6 +2,7 @@ torch==2.13.0
 sentence-transformers==6.0.0
 transformers==5.16.1
 datasets==5.0.1
+pyarrow==25.0.1
 accelerate==1.14.0
 pandas==2.3.2
 numpy==1.26.4

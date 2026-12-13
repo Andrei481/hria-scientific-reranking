@@ -1,0 +1,4 @@
+# Python 3.11/3.12. The official CSFCube evaluator uses numpy.asfarray.
+numpy==1.26.4
+scikit-learn==1.4.1.post1
+tqdm>=4,<5

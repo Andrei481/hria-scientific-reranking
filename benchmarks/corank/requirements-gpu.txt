@@ -1,0 +1,9 @@
+# Use the vLLM wheel for the host's CUDA driver, then freeze the resolved environment.
+vllm
+torch
+transformers
+huggingface-hub
+numpy
+tqdm
+GPUtil
+setuptools

@@ -4,6 +4,10 @@ Materials for **Are 100 Queries Enough? Small-Data Adaptation of Open LLMs for S
 
 Repository: https://github.com/Andrei481/hria-scientific-reranking
 
+The [CoRank experiment guide](benchmarks/corank/README.md) includes the matched
+LitSearch and CSFCube protocols, input preparation, resumable GPU runs, and
+paired scoring against the saved Llama baselines.
+
 ## Availability and limitations
 
 This repository contains the available code, notebooks, experiment configurations,

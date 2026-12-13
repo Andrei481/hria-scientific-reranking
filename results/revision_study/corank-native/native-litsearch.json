@@ -1,0 +1,11 @@
+{
+  "queries": 256,
+  "qrels_sha256": "fbfc944966bc30d60c0f99fcc0d022553824fdba9c072341e9427585ff4e38c3",
+  "scores_sha256": "764fa9a61ce3fec00469d0eb35521ce19f12260717f76fdb5056615db7ca2d52",
+  "nDCG10_percent": 25.985000000000003,
+  "recall10_percent": 31.211,
+  "matches_released_metrics": true,
+  "reported_sha256": "1ec53ea1c8e08c8f45c59e953b653bc20a59a33ba19fee0f30ad47b137b3d322",
+  "coarse_sha256": "808b7cd3631c9eb8c175a544a8600ffb7b326ee5ec260e5606e0a573814ecd17",
+  "queries_with_same_top20_membership": 9
+}
