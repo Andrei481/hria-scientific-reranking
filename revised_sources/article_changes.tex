@@ -1,7 +1,7 @@
 \documentclass[pdflatex,sn-basic,Numbered]{sn-jnl}%
 %DIF LATEXDIFF DIFFERENCE FILE
-%DIF DEL original_sources/article.tex   Tue Dec 15 18:56:24 2026
-%DIF ADD revised_sources/article.tex    Tue Dec 15 18:56:24 2026
+%DIF DEL ../../../repo/original_sources/article.tex   Sun Dec 13 17:46:50 2026
+%DIF ADD article.tex                                  Tue Dec 15 11:16:51 2026
 
 \usepackage{graphicx}%
 \usepackage{multirow}%
@@ -95,55 +95,35 @@
 
 \affil[1]{\orgdiv{Department of Computer and Information Technology}, \orgname{Universitatea Politehnica Timi\cb{s}oara}, \orgaddress{\city{Timi\cb{s}oara}, \country{Romania}}}
 
-\DIFdelbegin %DIFDELCMD < \abstract{
-%DIFDELCMD < Scientific literature search requires resolving complex queries over large academic
-%DIFDELCMD < corpora. Large-language-model (LLM) reranking can improve this process, but accurate
-%DIFDELCMD < systems commonly depend on large proprietary models. This raises concerns about
-%DIFDELCMD < reproducibility, computational constraints and deployment. We investigate whether
-%DIFDELCMD < limited supervision is sufficient to adapt open instruction-tuned models, ranging
-%DIFDELCMD < from 8 to 27 billion parameters, into effective listwise scientific-paper rerankers.
-%DIFDELCMD < Starting from 100 human-authored, multi-aspect DORIS-MAE parent queries and their
-%DIFDELCMD < released relevance labels, we use aspect decomposition, candidate pool subsampling
-%DIFDELCMD < and pool-level augmentation to expand the dataset to 4,494 training records. In a
-%DIFDELCMD < nested three-seed learning curve with 10, 25, 50, 75 and 100 parent queries, most of
-%DIFDELCMD < the Llama 3.1 8B improvement appears by 10--25 parents. The 100-parent condition
-%DIFDELCMD < obtains the highest Recall@20 (R@20), while Recall@5 (R@5) and normalized
-%DIFDELCMD < discounted cumulative gain at 20 (nDCG@20) peak at 25 parents. Thus, 100 queries
-%DIFDELCMD < are sufficient for the observed transfer, but are not shown to be necessary.
-%DIFDELCMD < Our lexical audit finds no exact or near-duplicate query-text matches with
-%DIFDELCMD < LitSearch or CSFCube, although some papers are reused across datasets.
-%DIFDELCMD < Matched controls support aspect-level supervision, but do not establish
-%DIFDELCMD < an independent benefit from distinct-pool augmentation. A compact supervised
-%DIFDELCMD < cross-encoder provides a strong practical alternative. Together, these results
-%DIFDELCMD < support data-efficient adaptation while showing that the gains depend on the
-%DIFDELCMD < model, metric and evaluation setting.
-%DIFDELCMD < }
-%DIFDELCMD < %%%
-\DIFdelend \DIFaddbegin \abstract{
+\abstract{
 Scientific literature search requires resolving complex queries over large academic
-corpora. Large-language-model (LLM) reranking can improve search, but proprietary
-models raise concerns about reproducibility, cost and deployment. We investigate whether
+corpora. Large-language-model (LLM) reranking can improve \DIFdelbegin \DIFdel{this process}\DIFdelend \DIFaddbegin \DIFadd{search}\DIFaddend , but \DIFdelbegin \DIFdel{accurate
+systems commonly depend on large }\DIFdelend proprietary
+models \DIFdelbegin \DIFdel{. This raises }\DIFdelend \DIFaddbegin \DIFadd{raise }\DIFaddend concerns about reproducibility, \DIFdelbegin \DIFdel{computational constraints }\DIFdelend \DIFaddbegin \DIFadd{cost }\DIFaddend and deployment. We investigate whether
 limited supervision is sufficient to adapt open instruction-tuned models, ranging
 from 8 to 27 billion parameters, into effective listwise scientific-paper rerankers.
 Starting from 100 human-authored, multi-aspect DORIS-MAE parent queries and their
 released relevance labels, we use aspect decomposition, candidate pool subsampling
-and pool-level augmentation to construct 4,494 correlated training lists. In a
-nested three-seed learning curve with 10, 25, 50, 75 and 100 parents, Llama 3.1 8B
-achieves most of its LitSearch gains by 10--25 parents. Recall@20 (R@20) peaks
-at 100 parents, while Recall@5 (R@5) and normalized discounted cumulative gain
-at 20 (nDCG@20) peak at 25. Thus, 100 parents suffice for the observed transfer,
-but the curve does not establish that all 100 are necessary.
+and pool-level augmentation to expand the dataset to 4,494 training records. In a
+nested three-seed learning curve with 10, 25, 50, 75 and 100 \DIFdelbegin \DIFdel{parent queries}\DIFdelend \DIFaddbegin \DIFadd{parents}\DIFaddend , \DIFdelbegin \DIFdel{most of
+the }\DIFdelend Llama 3.1 8B
+\DIFdelbegin \DIFdel{improvement appears }\DIFdelend \DIFaddbegin \DIFadd{achieves most of its LitSearch gains }\DIFaddend by 10--25 parents. \DIFdelbegin \DIFdel{The 100-parent condition
+obtains the highest }\DIFdelend Recall@20 (R@20) \DIFaddbegin \DIFadd{peaks
+at 100 parents}\DIFaddend , while Recall@5 (R@5) and normalized discounted cumulative gain
+at 20 (nDCG@20) peak at \DIFdelbegin \DIFdel{25 parents. }\DIFdelend \DIFaddbegin \DIFadd{25. }\DIFaddend Thus, 100 \DIFdelbegin \DIFdel{queries
+are sufficient }\DIFdelend \DIFaddbegin \DIFadd{parents suffice }\DIFaddend for the observed transfer,
+but \DIFdelbegin \DIFdel{are }\DIFdelend \DIFaddbegin \DIFadd{the curve does }\DIFaddend not \DIFdelbegin \DIFdel{shown to be }\DIFdelend \DIFaddbegin \DIFadd{establish that all 100 are }\DIFaddend necessary.
 Our lexical audit finds no exact or near-duplicate query-text matches with
 LitSearch or CSFCube, although some papers are reused across datasets.
 Matched controls support aspect-level supervision, but do not establish
-an independent benefit from distinct-pool augmentation. From 25 to 100 parents, the GTE cross-encoder gains
-0.11 R@20 points on LitSearch and 6.23 on CSFCube. In LitSearch nDCG@20, Llama exceeds CoRank
+an independent benefit from distinct-pool augmentation. \DIFdelbegin \DIFdel{A compact supervised
+}\DIFdelend \DIFaddbegin \DIFadd{From 25 to 100 parents, the GTE }\DIFaddend cross-encoder \DIFdelbegin \DIFdel{provides a strong practical alternative}\DIFdelend \DIFaddbegin \DIFadd{gains
+0.11 R@20 points on LitSearch and 6.23 on CSFCube}\DIFaddend . \DIFaddbegin \DIFadd{In LitSearch nDCG@20, Llama exceeds CoRank
 with Qwen3 retrieval and OpenScholar on average across retrievers. OpenScholar leads
-Llama and CoRank in CSFCube's top-20-percent nDCG. Together, these results
+Llama and CoRank in CSFCube's top-20-percent nDCG. }\DIFaddend Together, these results
 support data-efficient adaptation while showing that the gains depend on the
 model, metric and evaluation setting.
 }
-\DIFaddend 
 
 \keywords{scientific literature search, neural reranking, listwise reranking, supervised fine-tuning, large language models, information retrieval}
 
@@ -245,36 +225,12 @@ a learning-to-rank objective \cite{Reddy}. Surveys of LLMs for IR discuss
 deployment costs and model adaptation \cite{Zhu}. These concerns motivate our
 study of reranking with limited task-specific supervision.
 
-\DIFaddbegin \DIFadd{Rank-Without-GPT varied the training set from 2,000 to 20,000 MS~MARCO queries,
-each paired with 20 passages. With total training exposure fixed, doubling the
-set from 10,000 to 20,000 brought little benefit on TREC DL19 or
-DL20~\mbox{%DIFAUXCMD
-\cite{ZhangRankWithoutGPT}}\hskip0pt%DIFAUXCMD
-. Abdallah et al.~\mbox{%DIFAUXCMD
-\cite{AbdallahRerankers}
-}\hskip0pt%DIFAUXCMD
-compared LLM and lightweight rerankers and examined how query novelty and
-training-data overlap affect ranking quality. We adapt Llama and a ranking-pretrained
-cross-encoder on the same DORIS-MAE parent queries and evaluate both on LitSearch
-literature questions.
-For the cross-encoder, we also test how the same budgets transfer to CSFCube's
-faceted query-by-example task.
-}
-
-\DIFadd{Scholarly recommendation can draw on user interactions and citation histories~\mbox{%DIFAUXCMD
-\cite{ZhangScholarly}}\hskip0pt%DIFAUXCMD
-.
+\DIFaddbegin \DIFadd{Scholarly recommendation can draw on user interactions and citation histories~}\cite{ZhangScholarly}\DIFadd{.
 CCQGen generates queries covering different concepts in a document and evaluates
-retrieval on DORIS-MAE and CSFCube~\mbox{%DIFAUXCMD
-\cite{KangCCQGen}}\hskip0pt%DIFAUXCMD
-. For scientific reranking,
+retrieval on DORIS-MAE and CSFCube~}\cite{KangCCQGen}\DIFadd{. For scientific reranking,
 CoRank uses compact document features for a coarse pass and fuller text for
-refinement~\mbox{%DIFAUXCMD
-\cite{TianCoRank}}\hskip0pt%DIFAUXCMD
-. OpenScholar trains a passage reranker for
-literature synthesis~\mbox{%DIFAUXCMD
-\cite{AsaiOpenScholar}}\hskip0pt%DIFAUXCMD
-. We evaluate both rerankers on
+refinement~}\cite{TianCoRank}\DIFadd{. OpenScholar trains a passage reranker for
+literature synthesis~}\cite{AsaiOpenScholar}\DIFadd{. We evaluate both rerankers on
 the same candidate papers as our primary fine-tuned Llama.
 }
 
@@ -740,62 +696,40 @@ Online Resource~1.
 
 \subsection{Supervision-budget learning curve}
 \label{sec:parent-learning-curve}
-Figure~\ref{fig:parent-query-learning-curve} \DIFdelbegin \DIFdel{makes the independent supervision
-budget a primary experimental variable. The panels show the same
-15 runs against
-parent queries }\DIFdelend \DIFaddbegin \DIFadd{compares Llama and GTE at the same
-10}\DIFaddend , \DIFdelbegin \DIFdel{eligible aspects and nominal optimizer steps. The sharpest change
-occurs between the zero-shot modeland the 10-parent condition. Beyond 10--25
-parents, the curves are approximately flat and are not monotonic}\DIFdelend \DIFaddbegin \DIFadd{25 and 100 DORIS-MAE parent queries within each seed. The full budget yields
-4,494 correlated lists from 1,498 aspects and sub-aspects. Zero parents denotes
-each model's released checkpoint. GTE already has ranking supervision at that point}\DIFaddend .
+Figure~\ref{fig:parent-query-learning-curve} makes the independent supervision
+budget a primary experimental variable. The panels show the same 15 runs against
+parent queries, eligible aspects and nominal optimizer steps. The sharpest change
+occurs between the zero-shot model and the 10-parent condition. Beyond 10--25
+parents, the curves are approximately flat and are not monotonic.
 
-\DIFdelbegin %DIFDELCMD < \begin{figure}[ht]
-%DIFDELCMD <   %%%
-\DIFdelendFL \DIFaddbeginFL \begin{figure}[htbp]
-  \DIFaddendFL \centering
-  \DIFdelbeginFL %DIFDELCMD < \manuscriptfigure[width=\textwidth]{Fig2.pdf}
-%DIFDELCMD <   %%%
-\DIFdelendFL \DIFaddbeginFL \manuscriptfigure[width=\textwidth]{Fig2_matched.pdf}
-  \DIFaddendFL \caption{\DIFdelbeginFL \DIFdelFL{Llama 3.1 8B learning curve at $K_{\mathrm{eval}}=100$}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Transfer across parent-query budgets}\DIFaddendFL . \DIFdelbeginFL \DIFdelFL{Filled markers }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{A }\DIFaddendFL and \DIFdelbeginFL \DIFdelFL{bars }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{B }\DIFaddendFL show \DIFdelbeginFL \DIFdelFL{the mean }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{absolute LitSearch
-  scores averaged over BM25, GRIT }\DIFaddendFL and \DIFaddbeginFL \DIFaddFL{Qwen3 (597 queries). Open markers show the
-  released checkpoints. Bars at trained budgets show one }\DIFaddendFL sample standard deviation
-  \DIFdelbeginFL \DIFdelFL{over }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{across }\DIFaddendFL three seeds\DIFdelbeginFL \DIFdelFL{after retriever averaging; faint markers show individual }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{. Only Llama has 50- and 75-parent }\DIFaddendFL runs. \DIFdelbeginFL \DIFdelFL{Open markers are }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{C shows paired GTE
-  differences with pointwise 95\% bootstrap intervals, resampling LitSearch queries
-  or CSFCube source papers and retaining }\DIFaddendFL the \DIFdelbeginFL \DIFdelFL{zero-shot reference. All panels represent the same runs}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{official CSFCube fold weights}\DIFaddendFL }
+\begin{figure}[ht]
+  \centering
+  \manuscriptfigure[width=\textwidth]{Fig2.pdf}
+  \caption{Llama 3.1 8B learning curve at $K_{\mathrm{eval}}=100$. Filled markers and bars show the mean and sample standard deviation over three seeds after retriever averaging; faint markers show individual runs. Open markers are the zero-shot reference. All panels represent the same runs}
   \label{fig:parent-query-learning-curve}
 \end{figure}
 
-\DIFdelbegin \DIFdel{The 100-parent model has the highest mean }\DIFdelend \DIFaddbegin \DIFadd{Most of Llama's LitSearch improvement occurs by 10--25 parents. Mean }\DIFaddend R@20
-\DIFdelbegin \DIFdel{, but improves it by only 1.03
-percentage
-points over }\DIFdelend \DIFaddbegin \DIFadd{increases from 66.33\% at zero parents to 75.68\% at }\DIFaddend 10 \DIFdelbegin \DIFdel{parents and 0.44 points over 25. }\DIFdelend \DIFaddbegin \DIFadd{and 76.71\% at 100.
-}\DIFaddend The \DIFaddbegin \DIFadd{100-parent run average exceeds the }\DIFaddend 25-parent \DIFdelbegin \DIFdel{condition
-has the highest }\DIFdelend \DIFaddbegin \DIFadd{average by 0.44 percentage
-points in R@20. }\DIFaddend R@5 and nDCG@20 \DIFdelbegin \DIFdel{, exceeding the }\DIFdelend \DIFaddbegin \DIFadd{peak at 25 parents, exceeding their }\DIFaddend 100-parent
-\DIFdelbegin \DIFdel{condition }\DIFdelend \DIFaddbegin \DIFadd{values }\DIFaddend by 1.03 and 0.70 points, respectively. \DIFdelbegin \DIFdel{Increasing aspect examples and optimization steps by
+The 100-parent model has the highest mean R@20, but improves it by only 1.03
+percentage points over 10 parents and 0.44 points over 25. The 25-parent condition
+has the highest R@5 and nDCG@20, exceeding the 100-parent condition by 1.03 and
+0.70 points, respectively. Increasing aspect examples and optimization steps by
 approximately a factor of ten does not produce a corresponding performance
 increase. Exact values and retriever-specific results are in
-}\DIFdelend \DIFaddbegin \DIFadd{Three seeds leave the minimum
-sufficient budget unresolved. }\DIFaddend Online Resource~1, \DIFdelbegin \DIFdel{Table}\DIFdelend \DIFaddbegin \DIFadd{Tables}\DIFaddend ~S4 and\DIFdelbegin \DIFdel{Online Resource~1, Table~}\DIFdelend \DIFaddbegin \DIFadd{~}\DIFaddend S11 \DIFdelbegin \DIFdel{.
-}\DIFdelend \DIFaddbegin \DIFadd{give the
-underlying scores, and Fig.~S4 relates the same Llama runs to aspects and updates.
-}\DIFaddend 
+Online Resource~1, Table~S4 and Online Resource~1, Table~S11.
 
-\DIFdelbegin \DIFdel{These results answer the
-title question narrowly.One hundred DORIS-MAE parent
-queries are sufficient for the reported transfer, but the curve does not show
-that all }\DIFdelend \DIFaddbegin \DIFadd{For GTE, increasing the budget from 25 to }\DIFaddend 100 \DIFdelbegin \DIFdel{are necessary. Most measured gain appears with 10--25 parents .
-Three seeds do not support a high-power equivalence test, and the best budgetdepends on whether the objective is deeper recall or early ranking quality. }\DIFdelend \DIFaddbegin \DIFadd{parents changes R@20 by
-$+0.11$ percentage points on LitSearch (95\% CI $-0.38$ to $+0.60$) and by
-$+6.23$ on CSFCube (95\% CI $+2.96$ to $+10.37$). These intervals describe
-uncertainty over evaluation cases conditional on the three fits at each budget.
-The LitSearch GTE contrast was specified in the study protocol. CSFCube is a
-secondary transfer analysis. Online Resource~1, Section~S18 gives the full
-paired contrasts.
-}\DIFaddend 
+These results answer the title question narrowly. One hundred DORIS-MAE parent
+queries are sufficient for the \DIFdelbegin \DIFdel{reported transfer }\DIFdelend \DIFaddbegin \DIFadd{observed Llama transfer on LitSearch}\DIFaddend , but the curve does not show
+that all 100 are necessary. Most measured gain appears with 10--25 parents.
+Three seeds do not support a high-power equivalence test, and the best budget
+depends on whether the objective is deeper recall or early ranking quality.
 
-\subsection{Parent-grouped hyperparameter selection}
+\DIFaddbegin \DIFadd{At matched parent budgets, increasing GTE's training set from 25 to 100
+parents raises mean R@20 by 0.11 percentage points on LitSearch and 6.23
+points on CSFCube (95\% CI 2.96 to 10.37 for CSFCube). Online Resource~1,
+Section~S18 gives the two-model LitSearch curves and the paired budget contrasts.
+}
+
+\DIFaddend \subsection{Parent-grouped hyperparameter selection}
 \label{sec:grouped-hpo}
 After performing a parent-grouped search, we select $5\times10^{-6}$, which gives the lowest
 parent-averaged validation NLL on all three splits. Only the learning rate is
@@ -1028,227 +962,104 @@ RankZephyr remains statistically competitive on early ordering. The larger
 difference from Qwen3-Reranker-8B remains significant. Full paired results are
 in Online Resource~1, Table~S8.
 
-\DIFdelbegin \subsection{\DIFdel{External GPT-4o reference comparison}}
-%DIFAUXCMD
-\addtocounter{subsection}{-1}%DIFAUXCMD
-%DIFDELCMD < \label{supp:gpt4o}
-%DIFDELCMD < 
-
-%DIFDELCMD < %%%
-\DIFdel{To position the fine-tuned open-weight models against a strong closed-source
-reference, we use the aggregate title-abstract results reported for GPT-4o by Ajith et al. ~\mbox{%DIFAUXCMD
-\cite{Ajith}}\hskip0pt%DIFAUXCMD
-. GPT-4o was not rerun. Matching retriever families
-therefore provides descriptive context without paired significance tests.
-}%DIFDELCMD < 
-
-%DIFDELCMD < %%%
-\DIFdel{The LitSearch authors report average Broad R@$20$ and average Specific R@$5$, but not a combined Avg.\ Specific }\DIFdelend \DIFaddbegin \DIFadd{With Qwen3 retrieval, primary Llama FT exceeds CoRank by 7.43 points in
-nDCG@20 ($p_{\mathrm H}=.0002$). Their }\DIFaddend R@20 \DIFdelbegin \DIFdel{. They do provide results for both specific
-subsets. We therefore calculate their query-weighted mean using the weighting
-underlying the LitSearch values:
-$n=231$ inline-specific and $n=211$
-author-specific queries. This gives 85.9\% for GPT-4o + GritLM and 74.9\% for
-GPT-4o + BM25. We compute our Specific }\DIFdelend \DIFaddbegin \DIFadd{scores differ by only 0.25 points
-($p_{\mathrm H}=.882$), and retrieval alone has higher }\DIFaddend R@20 \DIFdelbegin \DIFdel{results in the same way.
-}%DIFDELCMD < 
-
-%DIFDELCMD < \begin{table}[ht]
-%DIFDELCMD < 
-
-%DIFDELCMD < \centering
-%DIFDELCMD < \renewcommand{\arraystretch}{1.1}
-%DIFDELCMD < \setlength{\tabcolsep}{4pt}
-%DIFDELCMD < \footnotesize
-%DIFDELCMD < \begin{adjustbox}{max width=\linewidth}
-%DIFDELCMD < \begin{tabular}{l c c c}
-%DIFDELCMD < \hline
-%DIFDELCMD < %%%
-\DIFdelFL{Configuration }%DIFDELCMD < & %%%
-\DIFdelFL{Broad R@20 }%DIFDELCMD < & %%%
-\DIFdelFL{Spec.\ R@5 }%DIFDELCMD < & %%%
-\DIFdelFL{Spec.\ R@20 }%DIFDELCMD < \\
-%DIFDELCMD < \hline
-%DIFDELCMD < %%%
-%DIFDELCMD < \multicolumn{4}{l}{%
-{%DIFAUXCMD
-\textit{\DIFdelFL{Closed-source reference~\mbox{%DIFAUXCMD
-\cite{Ajith}}\hskip0pt%DIFAUXCMD
-}}%DIFAUXCMD
-} %DIFAUXCMD
-%DIFDELCMD < \\
-%DIFDELCMD < %%%
-\DIFdelFL{GPT-4o reranking (BM25)        }%DIFDELCMD < & %%%
-\DIFdelFL{59.9 }%DIFDELCMD < & %%%
-\DIFdelFL{68.0 }%DIFDELCMD < & %%%
-\DIFdelFL{74.9 }%DIFDELCMD < \\
-%DIFDELCMD < %%%
-\DIFdelFL{GPT-4o reranking (GritLM)      }%DIFDELCMD < & %%%
-\DIFdelFL{75.3 }%DIFDELCMD < & %%%
-\DIFdelFL{79.2 }%DIFDELCMD < & %%%
-\DIFdelFL{85.9 }%DIFDELCMD < \\
-%DIFDELCMD < \hline
-%DIFDELCMD < %%%
-%DIFDELCMD < \multicolumn{4}{l}{%
-{%DIFAUXCMD
-\textit{\DIFdelFL{BM25 first-stage (ours)}}%DIFAUXCMD
-} %DIFAUXCMD
-%DIFDELCMD < \\
-%DIFDELCMD < %%%
-\DIFdelFL{Llama 3.1 8B FT (BM25) }%DIFDELCMD < & %%%
-\DIFdelFL{53.2 }%DIFDELCMD < & %%%
-\DIFdelFL{57.9 }%DIFDELCMD < & %%%
-\DIFdelFL{70.8 }%DIFDELCMD < \\
-%DIFDELCMD < %%%
-\DIFdelFL{Gemma 3 12B FT (BM25)}%DIFDELCMD < & %%%
-\DIFdelFL{53.8 }%DIFDELCMD < & %%%
-\DIFdelFL{58.7 }%DIFDELCMD < & %%%
-\DIFdelFL{70.5 }%DIFDELCMD < \\
-%DIFDELCMD < %%%
-\DIFdelFL{Qwen 2.5 14B FT (BM25)         }%DIFDELCMD < & %%%
-\DIFdelFL{48.6 }%DIFDELCMD < & %%%
-\DIFdelFL{57.4 }%DIFDELCMD < & %%%
-\DIFdelFL{70.9 }%DIFDELCMD < \\
-%DIFDELCMD < %%%
-\DIFdelFL{Gemma 3 27B FT (BM25)          }%DIFDELCMD < & %%%
-\DIFdelFL{52.1 }%DIFDELCMD < & %%%
-\DIFdelFL{62.0 }%DIFDELCMD < & %%%
-\DIFdelFL{71.2 }%DIFDELCMD < \\
-%DIFDELCMD < \hline
-%DIFDELCMD < %%%
-%DIFDELCMD < \multicolumn{4}{l}{%
-{%DIFAUXCMD
-\textit{\DIFdelFL{GritLM first-stage (ours)}}%DIFAUXCMD
-} %DIFAUXCMD
-%DIFDELCMD < \\
-%DIFDELCMD < %%%
-\DIFdelendFL \DIFaddbeginFL \DIFaddFL{than either.
-Against OpenScholar, the }\DIFaddendFL Llama \DIFdelbeginFL \DIFdelFL{3.1 8B FT (GRIT)     }%DIFDELCMD < & %%%
-\DIFdelFL{70.4 }%DIFDELCMD < & %%%
-\DIFdelFL{72.3 }%DIFDELCMD < & %%%
-\DIFdelFL{82.6 }%DIFDELCMD < \\
-%DIFDELCMD < %%%
-\DIFdelFL{Gemma 3 12B FT (GRIT)      }%DIFDELCMD < & %%%
-\DIFdelFL{72.4 }%DIFDELCMD < & %%%
-\DIFdelFL{75.6 }%DIFDELCMD < & %%%
-\DIFdelFL{84.3 }%DIFDELCMD < \\
-%DIFDELCMD < %%%
-\DIFdelFL{Qwen 2.5 14B FT (GRIT)     }%DIFDELCMD < & %%%
-\DIFdelFL{73.3 }%DIFDELCMD < & %%%
-\DIFdelFL{75.5 }%DIFDELCMD < & %%%
-\DIFdelFL{83.3 }%DIFDELCMD < \\
-%DIFDELCMD < %%%
-\DIFdelFL{Gemma 3 27B FT (GRIT)      }%DIFDELCMD < & %%%
-\DIFdelFL{73.0 }%DIFDELCMD < & %%%
-\DIFdelFL{75.8 }%DIFDELCMD < & %%%
-\textbf{\DIFdelFL{86.2}} %DIFAUXCMD
-%DIFDELCMD < \\
-%DIFDELCMD < \hline
-%DIFDELCMD < %%%
-%DIFDELCMD < \multicolumn{4}{l}{%
-{%DIFAUXCMD
-\textit{\DIFdelFL{Strong open reranker baseline}}%DIFAUXCMD
-} %DIFAUXCMD
-%DIFDELCMD < \\
-%DIFDELCMD < %%%
-\DIFdelFL{RankZephyr (GRIT)          }%DIFDELCMD < & %%%
-\DIFdelFL{72.0 }%DIFDELCMD < & %%%
-\DIFdelFL{74.0 }%DIFDELCMD < & %%%
-\DIFdelFL{84.3 }%DIFDELCMD < \\
-%DIFDELCMD < %%%
-\DIFdelFL{RankZephyr (Qwen3)         }%DIFDELCMD < & %%%
-\DIFdelFL{74.6 }%DIFDELCMD < & %%%
-\DIFdelFL{74.4 }%DIFDELCMD < & %%%
-\DIFdelFL{83.9 }%DIFDELCMD < \\
-%DIFDELCMD < \hline
-%DIFDELCMD < %%%
-%DIFDELCMD < \multicolumn{4}{l}{%
-{%DIFAUXCMD
-\textit{\DIFdelFL{Retrieval-only comparison}}%DIFAUXCMD
-} %DIFAUXCMD
-%DIFDELCMD < \\
-%DIFDELCMD < %%%
-\DIFdelFL{Qwen3-Embedding-8B }%DIFDELCMD < & %%%
-\DIFdelFL{69.7 }%DIFDELCMD < & %%%
-\DIFdelFL{74.2 }%DIFDELCMD < & %%%
-\DIFdelFL{84.3 }%DIFDELCMD < \\
-%DIFDELCMD < \hline
-%DIFDELCMD < %%%
-%DIFDELCMD < \multicolumn{4}{l}{%
-{%DIFAUXCMD
-\textit{\DIFdelFL{Local end-to-end pipeline with stronger first stage}}%DIFAUXCMD
-} %DIFAUXCMD
-%DIFDELCMD < \\
-%DIFDELCMD < %%%
-\DIFdelFL{Gemma 3 27B FT (Qwen3)     }%DIFDELCMD < & %%%
-\textbf{\DIFdelFL{77.6}} %DIFAUXCMD
-%DIFDELCMD < & %%%
-\DIFdelFL{76.9 }%DIFDELCMD < & %%%
-\textbf{\DIFdelFL{86.3}} %DIFAUXCMD
-%DIFDELCMD < \\
-%DIFDELCMD < \hline
-%DIFDELCMD < \end{tabular}
-%DIFDELCMD < \end{adjustbox}
-%DIFDELCMD < 
-
-%DIFDELCMD < %%%
-%DIFDELCMD < \caption{%
-{%DIFAUXCMD
-\DIFdelFL{Comparison with the closed-source GPT-4o reranker reported by~\mbox{%DIFAUXCMD
-\cite{Ajith}}\hskip0pt%DIFAUXCMD
-. ``Spec. R@20'' is the query-weighted average
-over inline-specific and author-specific queries, matching the breakdown used by LitSearch. The BM25 and GritLM rows
-support the reported first-stage reranker comparisons; RankZephyr is included as a strong open reranker baseline; the Qwen3 rows
-are end-to-end pipeline comparisons with a stronger first-stage retriever. Bold marks values that match or exceed the strongest
-GPT-4o configuration (GritLM first-stage).}}
-%DIFAUXCMD
-%DIFDELCMD < \label{tab:gpt4o}
-%DIFDELCMD < \end{table}
-%DIFDELCMD < 
-
-%DIFDELCMD < %%%
-\DIFdel{Table~10 separates retriever-matched reference positioning from
-retrieval-only }\DIFdelend \DIFaddbegin \DIFadd{nDCG@20 difference reverses across retrievers:
+\DIFaddbegin \DIFadd{With Qwen3 retrieval, primary Llama FT exceeds CoRank by 7.43 points in
+nDCG@20 ($p_{\mathrm H}=.0002$). Their R@20 scores differ by only 0.25 points
+($p_{\mathrm H}=.882$), and retrieval alone has higher R@20 than either.
+Against OpenScholar, the Llama nDCG@20 difference reverses across retrievers:
 OpenScholar leads on BM25, while Llama leads on both dense pools. Averaged
 within query over the three pools, Llama leads by 4.29 points in nDCG@20
-($p_{\mathrm H}=.0004$) }\DIFaddend and \DIFdelbegin \DIFdel{end-to-end pipeline results.
-With BM25, GPT-4o remains ahead of all
-fine-tuned open rerankers on the three reported metrics.
-When we match }\DIFdelend \DIFaddbegin \DIFadd{1.97 in R@20 ($p_{\mathrm H}=.088$).
+($p_{\mathrm H}=.0004$) and 1.97 in R@20 ($p_{\mathrm H}=.088$).
 Online Resource~1, Section~S17 reports the paired intervals and CoRank stage audit.
 }
 
-\subsection{\DIFadd{External GPT-4o reference comparison}}
+\DIFaddend \subsection{External GPT-4o reference comparison}
 \label{supp:gpt4o}
-\DIFadd{On LitSearch with }\DIFaddend the GritLM retriever family, \DIFdelbegin \DIFdel{fine-tuned }\DIFdelend Gemma 3 27B \DIFdelbegin \DIFdel{slightly exceeds the reported
-}\DIFdelend \DIFaddbegin \DIFadd{FT scores 86.2\%
-on Specific R@20 and the published }\DIFaddend GPT-4o \DIFdelbegin \DIFdel{Specific R@$20$ ($86.2\%$ vs.
-\ $85.9\%$), but remains lower on Broad R@$20$ ($-2.3$ pp) and Specific R@$5$ ($-3.4$ pp). The open reranker is therefore
-competitive at the broader R@$20$ cutoff, but it does not outperform }\DIFdelend \DIFaddbegin \DIFadd{pipeline scores 85.9\%~\mbox{%DIFAUXCMD
-\cite{Ajith}}\hskip0pt%DIFAUXCMD
-.
-}\DIFaddend GPT-4o \DIFdelbegin \DIFdel{uniformly. We cannot compute confidence intervals or significance tests for this
-cross-protocol comparison because per-query }\DIFdelend \DIFaddbegin \DIFadd{leads on Broad R@20 and Specific R@5. These comparisons are descriptive
-because only aggregate }\DIFaddend GPT-4o \DIFdelbegin \DIFdel{outputs are unavailable. }%DIFDELCMD < 
 
-%DIFDELCMD < %%%
-\DIFdel{RankZephyr provides a second open reranking reference. On the controlled local
+To position the fine-tuned open-weight models against a strong closed-source
+reference, we use the aggregate title-abstract results reported for GPT-4o by
+Ajith et al.~\cite{Ajith}. GPT-4o was not rerun. Matching retriever families
+therefore provides descriptive context without paired significance tests.
+
+The LitSearch authors report average Broad R@$20$ and average Specific R@$5$,
+but not a combined Avg.\ Specific R@20. They do provide results for both specific
+subsets. We therefore calculate their query-weighted mean using the weighting
+underlying the LitSearch values: $n=231$ inline-specific and $n=211$
+author-specific queries. This gives 85.9\% for GPT-4o + GritLM and 74.9\% for
+GPT-4o + BM25. We compute our Specific R@20 results in the same way.
+
+\begin{table}[ht]
+
+
+\centering
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l c c c}
+\hline
+Configuration & Broad R@20 & Spec.\ R@5 & Spec.\ R@20 \\
+\hline
+\multicolumn{4}{l}{\textit{Closed-source reference~\cite{Ajith}}} \\
+GPT-4o reranking (BM25)        & 59.9 & 68.0 & 74.9 \\
+GPT-4o reranking (GritLM)      & 75.3 & 79.2 & 85.9 \\
+\hline
+\multicolumn{4}{l}{\textit{BM25 first-stage (ours)}} \\
+Llama 3.1 8B FT (BM25)         & 53.2 & 57.9 & 70.8 \\
+Gemma 3 12B FT (BM25)          & 53.8 & 58.7 & 70.5 \\
+Qwen 2.5 14B FT (BM25)         & 48.6 & 57.4 & 70.9 \\
+Gemma 3 27B FT (BM25)          & 52.1 & 62.0 & 71.2 \\
+\hline
+\multicolumn{4}{l}{\textit{GritLM first-stage (ours)}} \\
+Llama 3.1 8B FT (GRIT)     & 70.4 & 72.3 & 82.6 \\
+Gemma 3 12B FT (GRIT)      & 72.4 & 75.6 & 84.3 \\
+Qwen 2.5 14B FT (GRIT)     & 73.3 & 75.5 & 83.3 \\
+Gemma 3 27B FT (GRIT)      & 73.0 & 75.8 & \textbf{86.2} \\
+\hline
+\multicolumn{4}{l}{\textit{Strong open reranker baseline}} \\
+RankZephyr (GRIT)          & 72.0 & 74.0 & 84.3 \\
+RankZephyr (Qwen3)         & 74.6 & 74.4 & 83.9 \\
+\hline
+\multicolumn{4}{l}{\textit{Retrieval-only comparison}} \\
+Qwen3-Embedding-8B & 69.7 & 74.2 & 84.3 \\
+\hline
+\multicolumn{4}{l}{\textit{Local end-to-end pipeline with stronger first stage}} \\
+Gemma 3 27B FT (Qwen3)     & \textbf{77.6} & 76.9 & \textbf{86.3} \\
+\hline
+\end{tabular}
+\end{adjustbox}
+
+
+
+\caption{ Comparison with the closed-source GPT-4o reranker reported by~\cite{Ajith}. ``Spec. R@20'' is the query-weighted average
+over inline-specific and author-specific queries, matching the breakdown used by LitSearch. The BM25 and GritLM rows
+support the reported first-stage reranker comparisons; RankZephyr is included as a strong open reranker baseline; the Qwen3 rows
+are end-to-end pipeline comparisons with a stronger first-stage retriever. Bold marks values that match or exceed the strongest
+GPT-4o configuration (GritLM first-stage).}
+\label{tab:gpt4o}
+\end{table}
+
+Table~\ref{tab:gpt4o} separates retriever-matched reference positioning from
+retrieval-only and end-to-end pipeline results. With BM25, GPT-4o remains ahead of all
+fine-tuned open rerankers on the three reported metrics. When we match the
+GritLM retriever family, fine-tuned Gemma 3 27B slightly exceeds the reported
+GPT-4o Specific R@$20$ ($86.2\%$ vs.\ $85.9\%$), but remains lower on Broad
+R@$20$ ($-2.3$ pp) and Specific R@$5$ ($-3.4$ pp). The open reranker is therefore
+competitive at the broader R@$20$ cutoff, but it does not outperform GPT-4o
+uniformly. We cannot compute confidence intervals or significance tests for this
+cross-protocol comparison because per-query GPT-4o outputs are unavailable.
+
+RankZephyr provides a second open reranking reference. On the controlled local
 GritLM candidate pool, it obtains $72.0\%$ Broad R@$20$, $74.0\%$ Specific
 R@$5$ and $84.3\%$ Specific R@$20$. These results place it close to the stronger
 fine-tuned open rerankers, but below our Gemma 3 27B FT result on Specific
 R@$20$.
-}%DIFDELCMD < 
 
-%DIFDELCMD < %%%
-\DIFdel{The Qwen3 rows in Table~10 compare complete pipelines
-(}\DIFdelend \DIFaddbegin \DIFadd{scores are available. }\DIFaddend Online Resource~1,
-\DIFdelbegin \DIFdel{Fig.~S2). Fine-tuned Gemma 3 27B with the stronger Qwen3 retriever
-achieves $77.6\%$ Broad R@$20$ and $86.3\%$ Specific R@$20$, exceeding the reported GPT-4o + GritLM pipeline on both R@$20$ metrics.
-This difference reflects
+The Qwen3 rows in Table~\ref{tab:gpt4o} compare complete pipelines
+(Online Resource~1, Fig.~S2). Fine-tuned Gemma 3 27B with the stronger Qwen3 retriever
+achieves $77.6\%$ Broad R@$20$ and $86.3\%$ Specific R@$20$, exceeding the
+reported GPT-4o + GritLM pipeline on both R@$20$ metrics. This difference reflects
 the combined contribution of a stronger first-stage retriever and the fine-tuned
 reranker. It is not a pure comparison of reranker quality against GPT-4o.
-}\DIFdelend \DIFaddbegin \DIFadd{Section~S16 gives the full comparison and the subset weighting.
-}\DIFaddend 
 
 \subsection{Compact supervised comparison and inference cost}
 \label{sec:compact-results}

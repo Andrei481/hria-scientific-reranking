@@ -1,4 +1,4 @@
-\begin{thebibliography}{32}
+\begin{thebibliography}{30}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{{#1}}
 \providecommand{\urlprefix}{URL }
@@ -62,12 +62,6 @@ Gangi~Reddy R, Doo J, Xu Y, et~al (2024) {FIRST}: Faster improved listwise reran
 
 \bibitem[{Zhu et~al.(2026)Zhu, Yuan, Wang, Liu, Liu, Deng et~al.}]{Zhu}
 Zhu Y, Yuan H, Wang S, et~al (2026) Large language models for information retrieval: A survey. ACM Transactions on Information Systems 44(1):1--54. \doi{10.1145/3748304}, article 12
-
-\bibitem[{Zhang et~al.(2025)Zhang, Hofst{\"a}tter, Lewis, Tang, and Lin}]{ZhangRankWithoutGPT}
-Zhang C, Hofst{\"a}tter S, Lewis P, et~al (2025) {Rank-Without-GPT}: Building {GPT}-independent listwise rerankers on open-source large language models. In: Advances in Information Retrieval: 47th European Conference on Information Retrieval (ECIR 2025), Part II, pp 233--247, \doi{10.1007/978-3-031-88711-6_15}
-
-\bibitem[{Abdallah et~al.(2025)Abdallah, Piryani, Mozafari, Ali, and Jatowt}]{AbdallahRerankers}
-Abdallah A, Piryani B, Mozafari J, et~al (2025) How good are {LLM}-based rerankers? an empirical analysis of state-of-the-art reranking models. In: Findings of the Association for Computational Linguistics: EMNLP 2025, pp 5693--5709, \doi{10.18653/v1/2025.findings-emnlp.305}
 
 \bibitem[{Zhang et~al.(2023)Zhang, Patra, Yaseen, Zhu, Sabharwal, Roberts, Cao, and Wu}]{ZhangScholarly}
 Zhang Z, Patra BG, Yaseen A, et~al (2023) Scholarly recommendation systems: a literature survey. Knowledge and Information Systems 65:4433--4478. \doi{10.1007/s10115-023-01901-x}

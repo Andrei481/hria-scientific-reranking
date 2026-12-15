@@ -1,10 +1,10 @@
 # Evidence for the scientific reranking manuscript revision
 
-The [matched-budget and JIIS update](matched_budget_update.md) documents the current article, supplement, exact source diff, and evidence for each change. The reports below describe the preceding KAIS revision. Their line numbers, figure and table identifiers, and artifact hashes refer to the [archived pre-update source bundle](before_matched_budget_update.zip).
-
-This report set audits the change from [the original source archive](../original_sources.zip) to [the archived KAIS revision](before_matched_budget_update.zip) on branch `new_article_version` in the working tree based on `a4c9196e104049b36479c413fa4930f33c5ea645`. All 297 added lines in the 18 source diff hunks are assigned once across 15 article reports, nine supplement reports and four reference reports. Each report includes the exact new text, its revised line numbers and the specific evidence. [Archive, figures and generated Overleaf files](P01.md) covers the packaging changes.
+This report set audits the change from [the original source archive](../original_sources.zip) to [the revised Overleaf archive](../revised_sources.zip) on branch `new_article_version` in the working tree based on `a4c9196e104049b36479c413fa4930f33c5ea645`. All 297 added lines in the 18 source diff hunks are assigned once across 15 article reports, nine supplement reports and four reference reports. Each report includes the exact new text, its revised line numbers and the specific evidence. [Archive, figures and generated Overleaf files](P01.md) covers the packaging changes.
 
 The main article restores the original Figure 2, its caption, the four Llama budget differences, the title answer, and the original cohort and training qualifications. The two-model plot is now Figure S3. The abstract adds the transfer comparisons while keeping the original motivation, budget findings, audit, controls, and closing sentence. The exact source differences are in [the Overleaf diff](../revised_sources/manuscript_changes.diff).
+
+The supplementary cover now names the Journal of Intelligent Information Systems. The scientific changes indexed below predate that cover edit.
 
 ## Findings
 
@@ -87,9 +87,9 @@ For this audit we also reconstructed **both CoRank ranking stages for all 647 ca
 | File or evidence archive | SHA-256 |
 |---|---|
 | [original_sources.zip](../original_sources.zip) | `fd09a7c293ee7c56a3f631612f3c35afc5e1a15d244d75fa78602fe81f0f4084` |
-| [revised_sources.zip](../revised_sources.zip) | `0593bee628871fa606fe5e6c1857d929cdfb92d3758275a8dd34140961b8351d` |
+| [revised_sources.zip](../revised_sources.zip) | `590d843bed8e6a8ba7b3e803810f74109da01b2b27df003e91fa51b5482af5f1` |
 | [article.pdf](../article.pdf) | `4b6c7293e5e124e5f83a080a9f5e247ba5e6ec54ce91b5984c8bf60fa5e92b70` |
-| [ESM_1.pdf](../ESM_1.pdf) | `44b972c786b5146130483d5d5586ac66204099a6f56fbc5d4a24ead59ef9b36d` |
+| [ESM_1.pdf](../ESM_1.pdf) | `af6ab62e45c222930fa1da7f8e6048d2b8e5e2c85d660c418ab23a0634b0bd9e` |
 | [gte-budget-results.tar.gz](../results/revision_study/gte-budget-results.tar.gz) | `c769d0d2f23053710ba7c2627da6a290a67e4642b05496d23b65c1335fd0f66c` |
 | [openscholar-results.tar.gz](../results/revision_study/openscholar-results.tar.gz) | `8895f25fa97bc5ff817ab9377b2e71985b2789ea6df0752d9fa501755ef8b005` |
 | [corank-lit-paper.tar.gz](../results/corank/corank-lit-paper.tar.gz) | `bdfc245d2584e1130fcadc8005feefc8d58e42c612482d1284db968758cc586e` |

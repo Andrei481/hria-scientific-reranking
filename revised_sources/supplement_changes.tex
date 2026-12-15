@@ -1,7 +1,7 @@
 \documentclass[pdflatex,sn-basic,Numbered]{sn-jnl}%
 %DIF LATEXDIFF DIFFERENCE FILE
-%DIF DEL original_sources/article_supplement.tex   Tue Dec 15 18:56:26 2026
-%DIF ADD revised_sources/article_supplement.tex    Tue Dec 15 18:56:26 2026
+%DIF DEL ../../../repo/original_sources/article_supplement.tex   Sun Dec 13 17:46:50 2026
+%DIF ADD article_supplement.tex                                  Mon Dec 14 23:53:31 2026
 
 \usepackage{graphicx}%
 \usepackage{multirow}%
@@ -90,7 +90,7 @@
 \medskip
 {\large Are 100 Queries Enough? Small-Data Adaptation of Open LLMs for Scientific Reranking\par}
 \medskip
-\DIFdelbegin \DIFdel{Knowledge and }\DIFdelend \DIFaddbegin \DIFadd{Journal of Intelligent }\DIFaddend Information Systems
+\DIFdel{Knowledge and Information Systems}\DIFadd{Journal of Intelligent Information Systems}
 \end{center}
 \noindent\textbf{Authors:} Andrei-R\u{a}zvan Joldea; Andrei-\cb{S}tefan Bulzan; Bogdan Morariu;
 Diana Cern\u{a}zanu-Gl\u{a}van; Cosmin Cern\u{a}zanu-Gl\u{a}van.\\
@@ -1204,7 +1204,7 @@ primary Llama FT checkpoint and the effect of adapting GTE-ModernBERT itself.
 LitSearch uses paired resampling over 597 queries. CSFCube uses the pooled
 50 cases with resampling clustered over 34 query papers, so its case-weighted
 means differ slightly from the released equal-fold results in
-the main article, Table~\DIFdelbegin \DIFdel{16. }\DIFdelend \DIFaddbegin \DIFadd{15. }\DIFaddend All deltas and intervals in this table are
+the main article, Table~16. All deltas and intervals in this table are
 expressed in percentage points, including the CSFCube metrics.
 
 \begin{table}[htbp]
@@ -1584,111 +1584,15 @@ extending these same prefixes cannot change R@5, R@20 or nDCG@20. This is an
 audit of the saved responses, not a rerun with a larger generation budget.
 
 \FloatBarrier
-\section{\DIFaddbegin \DIFadd{External }\DIFaddend GPT-4o \DIFdelbegin \DIFdel{pipeline }\DIFdelend \DIFaddbegin \DIFadd{reference }\DIFaddend comparison\DIFdelbegin \DIFdel{visualization}\DIFdelend }
+\section{GPT-4o pipeline comparison visualization}
 \label{supp:gpt4o-figure}
 
-\DIFdelbegin \DIFdel{Figure~\ref{fig:gpt4o-comparison} visualizes selected pipelines from Table~10
-in the main article. The pipelines use different first-stage retrievers.}\DIFdelend \DIFaddbegin \DIFadd{To position the fine-tuned open-weight models against a strong closed-source
-reference, we use the aggregate title-abstract results reported for }\DIFaddend GPT-4o \DIFaddbegin \DIFadd{by
-Ajith et al.~\mbox{%DIFAUXCMD
-\cite{Ajith}}\hskip0pt%DIFAUXCMD
-. GPT-4o }\DIFaddend was not rerun\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{. Matching retriever families
-therefore provides descriptive context without paired significance tests.
-}
+Figure~\ref{fig:gpt4o-comparison} visualizes selected pipelines from Table~10
+in the main article. The pipelines use different first-stage retrievers.
+GPT-4o was not rerun, and its per-query outputs are unavailable; this is a
+descriptive comparison without paired significance tests.
 
-\DIFadd{The LitSearch authors report average Broad R@$20$ and average Specific R@$5$,
-but not a combined Avg.\ Specific R@20. They do provide results for both specific
-subsets. We therefore calculate their query-weighted mean using the weighting
-underlying the LitSearch values: $n=231$ inline-specific and $n=211$
-author-specific queries. This gives 85.9\% for GPT-4o + GritLM and 74.9\% for
-GPT-4o + BM25. We compute our Specific R@20 results in the same way.
-}
-
-\begin{table}[ht]
-
-
-\centering
-\renewcommand{\arraystretch}{1.1}
-\setlength{\tabcolsep}{4pt}
-\footnotesize
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l c c c}
-\hline
-\DIFaddFL{Configuration }& \DIFaddFL{Broad R@20 }& \DIFaddFL{Spec.\ R@5 }& \DIFaddFL{Spec.\ R@20 }\\
-\hline
-\multicolumn{4}{l}{\textit{\DIFaddFL{Closed-source reference~\mbox{%DIFAUXCMD
-\cite{Ajith}}\hskip0pt%DIFAUXCMD
-}}} \\
-\DIFaddFL{GPT-4o reranking (BM25)        }& \DIFaddFL{59.9 }& \DIFaddFL{68.0 }& \DIFaddFL{74.9 }\\
-\DIFaddFL{GPT-4o reranking (GritLM)      }& \DIFaddFL{75.3 }& \DIFaddFL{79.2 }& \DIFaddFL{85.9 }\\
-\hline
-\multicolumn{4}{l}{\textit{\DIFaddFL{BM25 first-stage (ours)}}} \\
-\DIFaddFL{Llama 3.1 8B FT (BM25)         }& \DIFaddFL{53.2 }& \DIFaddFL{57.9 }& \DIFaddFL{70.8 }\\
-\DIFaddFL{Gemma 3 12B FT (BM25)          }& \DIFaddFL{53.8 }& \DIFaddFL{58.7 }& \DIFaddFL{70.5 }\\
-\DIFaddFL{Qwen 2.5 14B FT (BM25)         }& \DIFaddFL{48.6 }& \DIFaddFL{57.4 }& \DIFaddFL{70.9 }\\
-\DIFaddFL{Gemma 3 27B FT (BM25)          }& \DIFaddFL{52.1 }& \DIFaddFL{62.0 }& \DIFaddFL{71.2 }\\
-\hline
-\multicolumn{4}{l}{\textit{\DIFaddFL{GritLM first-stage (ours)}}} \\
-\DIFaddFL{Llama 3.1 8B FT (GRIT)     }& \DIFaddFL{70.4 }& \DIFaddFL{72.3 }& \DIFaddFL{82.6 }\\
-\DIFaddFL{Gemma 3 12B FT (GRIT)      }& \DIFaddFL{72.4 }& \DIFaddFL{75.6 }& \DIFaddFL{84.3 }\\
-\DIFaddFL{Qwen 2.5 14B FT (GRIT)     }& \DIFaddFL{73.3 }& \DIFaddFL{75.5 }& \DIFaddFL{83.3 }\\
-\DIFaddFL{Gemma 3 27B FT (GRIT)      }& \DIFaddFL{73.0 }& \DIFaddFL{75.8 }& \textbf{\DIFaddFL{86.2}} \\
-\hline
-\multicolumn{4}{l}{\textit{\DIFaddFL{Strong open reranker baseline}}} \\
-\DIFaddFL{RankZephyr (GRIT)          }& \DIFaddFL{72.0 }& \DIFaddFL{74.0 }& \DIFaddFL{84.3 }\\
-\DIFaddFL{RankZephyr (Qwen3)         }& \DIFaddFL{74.6 }& \DIFaddFL{74.4 }& \DIFaddFL{83.9 }\\
-\hline
-\multicolumn{4}{l}{\textit{\DIFaddFL{Retrieval-only comparison}}} \\
-\DIFaddFL{Qwen3-Embedding-8B }& \DIFaddFL{69.7 }& \DIFaddFL{74.2 }& \DIFaddFL{84.3 }\\
-\hline
-\multicolumn{4}{l}{\textit{\DIFaddFL{Local end-to-end pipeline with stronger first stage}}} \\
-\DIFaddFL{Gemma 3 27B FT (Qwen3)     }& \textbf{\DIFaddFL{77.6}} & \DIFaddFL{76.9 }& \textbf{\DIFaddFL{86.3}} \\
-\hline
-\end{tabular}
-\end{adjustbox}
-
-
-
-\caption{ \DIFaddFL{Comparison with the closed-source GPT-4o reranker reported by~\mbox{%DIFAUXCMD
-\cite{Ajith}}\hskip0pt%DIFAUXCMD
-. ``Spec. R@20'' is the query-weighted average
-over inline-specific and author-specific queries, matching the breakdown used by LitSearch. The BM25 and GritLM rows
-support the reported first-stage reranker comparisons; RankZephyr is included as a strong open reranker baseline; the Qwen3 rows
-are end-to-end pipeline comparisons with a stronger first-stage retriever. Bold marks values that match or exceed the strongest
-GPT-4o configuration (GritLM first-stage).}}
-\label{tab:gpt4o}
-\end{table}
-
-\DIFadd{Table~\ref{tab:gpt4o} separates retriever-matched reference positioning from
-retrieval-only }\DIFaddend and \DIFdelbegin \DIFdel{its }\DIFdelend \DIFaddbegin \DIFadd{end-to-end pipeline results. With BM25, GPT-4o remains ahead of all
-fine-tuned open rerankers on the three reported metrics. When we match the
-GritLM retriever family, fine-tuned Gemma 3 27B slightly exceeds the reported
-GPT-4o Specific R@$20$ ($86.2\%$ vs.\ $85.9\%$), but remains lower on Broad
-R@$20$ ($-2.3$ pp) and Specific R@$5$ ($-3.4$ pp). The open reranker is therefore
-competitive at the broader R@$20$ cutoff, but it does not outperform GPT-4o
-uniformly. We cannot compute confidence intervals or significance tests for this
-cross-protocol comparison because }\DIFaddend per-query \DIFaddbegin \DIFadd{GPT-4o }\DIFaddend outputs are unavailable\DIFdelbegin \DIFdel{; this is a
-descriptive comparison without paired significance tests}\DIFdelend .
-
-\DIFaddbegin \DIFadd{RankZephyr provides a second open reranking reference. On the controlled local
-GritLM candidate pool, it obtains $72.0\%$ Broad R@$20$, $74.0\%$ Specific
-R@$5$ and $84.3\%$ Specific R@$20$. These results place it close to the stronger
-fine-tuned open rerankers, but below our Gemma 3 27B FT result on Specific
-R@$20$.
-}
-
-\DIFadd{The Qwen3 rows in Table~\ref{tab:gpt4o} compare complete pipelines
-(Fig.~\ref{fig:gpt4o-comparison}). Fine-tuned Gemma 3 27B with the stronger Qwen3 retriever
-achieves $77.6\%$ Broad R@$20$ and $86.3\%$ Specific R@$20$, exceeding the
-reported GPT-4o + GritLM pipeline on both R@$20$ metrics. This difference reflects
-the combined contribution of a stronger first-stage retriever and the fine-tuned
-reranker. It is not a pure comparison of reranker quality against GPT-4o.
-}
-
-\DIFadd{Figure~\ref{fig:gpt4o-comparison} shows selected pipelines from Table~\ref{tab:gpt4o}.
-}
-
-\DIFaddend \begin{figure}[htbp]
+\begin{figure}[htbp]
   \centering
   \manuscriptfigure[width=\columnwidth]{FigS2.pdf}
   \caption{Descriptive comparison of the GPT-4o + GritLM pipeline reported by
@@ -1702,12 +1606,8 @@ reranker. It is not a pure comparison of reranker quality against GPT-4o.
 \section{\DIFadd{Scientific rerankers on matched candidate pools}}
 \label{supp:scientific-rerankers}
 
-\DIFadd{We ran fresh inference for CoRank~\mbox{%DIFAUXCMD
-\cite{TianCoRank} }\hskip0pt%DIFAUXCMD
-and the released
-OpenScholar reranker~\mbox{%DIFAUXCMD
-\cite{AsaiOpenScholar}}\hskip0pt%DIFAUXCMD
-. We compared both with our
+\DIFadd{We ran fresh inference for CoRank~}\cite{TianCoRank} \DIFadd{and the released
+OpenScholar reranker~}\cite{AsaiOpenScholar}\DIFadd{. We compared both with our
 primary DORIS-MAE Llama 3.1 8B Instruct (100 parents, LoRA seed 3407,
 learning rate $10^{-5}$), using its saved LitSearch rankings and CSFCube
 per-case scores. The Llama budget checkpoints and the parent-grouped refit are
@@ -1878,15 +1778,6 @@ The Llama contrast is exploratory and CSFCube is a secondary transfer analysis.
 \caption{\DIFaddFL{Change from 25 to 100 parents, in percentage points. Each model and dataset forms a two-endpoint Holm family. Intervals are pointwise.}}
 \label{tab:revision-budget-tests}
 \end{table}
-
-\DIFadd{Figure~\ref{fig:llama-budget-diagnostic} shows how the Llama parent budgets
-map to aspect counts and nominal optimizer steps.
-}\begin{figure}[ht]
-  \centering
-  \manuscriptfigure[width=\textwidth]{Fig2.pdf}
-  \caption{\DIFaddFL{Llama 3.1 8B learning curve at $K_{\mathrm{eval}}=100$. Filled markers and bars show the mean and sample standard deviation over three seeds after retriever averaging; faint markers show individual runs. Open markers are the zero-shot reference. All panels represent the same runs}}
-  \label{fig:llama-budget-diagnostic}
-\end{figure}
 \DIFaddend \FloatBarrier
 
 
