@@ -1,0 +1,14 @@
+Overleaf comparison
+
+Choose article_changes.tex as the main document to see the article edits.
+Choose supplement_changes.tex to see the supplementary edits.
+Compile with pdfLaTeX. The comparison files contain latexdiff markup generated
+from the saved pre-edit sources. Blue underlining marks additions and red
+strikethrough marks deletions. The clean entry points are article.tex and
+article_supplement.tex. For the exact source changes, including references.bib
+and figure paths, open manuscript_changes.diff.
+
+The marked documents and manuscript_changes.diff compare with the original submission.
+For only the latest budget-figure, related-work, GPT-4o and journal-cover edits,
+open matched_budget_update.diff. Figure 2 now uses Fig2_matched.pdf. The previous
+Fig2.pdf appears as Figure S4 in the supplement.
