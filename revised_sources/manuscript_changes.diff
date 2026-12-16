@@ -1,0 +1,482 @@
+--- a/article.tex
++++ b/article.tex
+@@ -50,24 +50,25 @@
+ 
+ \abstract{
+ Scientific literature search requires resolving complex queries over large academic
+-corpora. Large-language-model (LLM) reranking can improve this process, but accurate
+-systems commonly depend on large proprietary models. This raises concerns about
+-reproducibility, computational constraints and deployment. We investigate whether
++corpora. Large-language-model (LLM) reranking can improve search, but proprietary
++models raise concerns about reproducibility, cost and deployment. We investigate whether
+ limited supervision is sufficient to adapt open instruction-tuned models, ranging
+ from 8 to 27 billion parameters, into effective listwise scientific-paper rerankers.
+ Starting from 100 human-authored, multi-aspect DORIS-MAE parent queries and their
+ released relevance labels, we use aspect decomposition, candidate pool subsampling
+ and pool-level augmentation to expand the dataset to 4,494 training records. In a
+-nested three-seed learning curve with 10, 25, 50, 75 and 100 parent queries, most of
+-the Llama 3.1 8B improvement appears by 10--25 parents. The 100-parent condition
+-obtains the highest Recall@20 (R@20), while Recall@5 (R@5) and normalized
+-discounted cumulative gain at 20 (nDCG@20) peak at 25 parents. Thus, 100 queries
+-are sufficient for the observed transfer, but are not shown to be necessary.
++nested three-seed learning curve with 10, 25, 50, 75 and 100 parents, Llama 3.1 8B
++achieves most of its LitSearch gains by 10--25 parents. Recall@20 (R@20) peaks
++at 100 parents, while Recall@5 (R@5) and normalized discounted cumulative gain
++at 20 (nDCG@20) peak at 25. Thus, 100 parents suffice for the observed transfer,
++but the curve does not establish that all 100 are necessary.
+ Our lexical audit finds no exact or near-duplicate query-text matches with
+ LitSearch or CSFCube, although some papers are reused across datasets.
+ Matched controls support aspect-level supervision, but do not establish
+-an independent benefit from distinct-pool augmentation. A compact supervised
+-cross-encoder provides a strong practical alternative. Together, these results
++an independent benefit from distinct-pool augmentation. From 25 to 100 parents, the GTE cross-encoder gains
++0.11 R@20 points on LitSearch and 6.23 on CSFCube. In LitSearch nDCG@20, Llama exceeds CoRank
++with Qwen3 retrieval and OpenScholar on average across retrievers. OpenScholar leads
++Llama and CoRank in CSFCube's top-20-percent nDCG. Together, these results
+ support data-efficient adaptation while showing that the gains depend on the
+ model, metric and evaluation setting.
+ }
+@@ -107,10 +108,11 @@
+ training lists. We train on its released relevance labels, which were produced
+ using ChatGPT~\cite{Wang}, without generating additional teacher rankings.
+ \item We directly evaluate sample efficiency through nested parent-query budgets
+-and three training seeds. Matched ablations, paired uncertainty estimates and
++for Llama and a ranking-pretrained cross-encoder, using three seeds. Matched ablations, paired uncertainty estimates and
+ document-overlap controls qualify the contribution of the data-construction recipe.
+ \item We evaluate transfer to LitSearch and CSFCube, compare with open reranking
+-baselines and an external GPT-4o reference, and assess a compact supervised
++baselines including CoRank and OpenScholar, retain an external GPT-4o reference,
++and assess a compact supervised
+ cross-encoder's ranking quality and measured inference cost.
+ \end{itemize}
+ LitSearch uses natural-language literature questions, whereas CSFCube follows a
+@@ -170,6 +172,14 @@
+ a learning-to-rank objective \cite{Reddy}. Surveys of LLMs for IR discuss
+ deployment costs and model adaptation \cite{Zhu}. These concerns motivate our
+ study of reranking with limited task-specific supervision.
++
++Scholarly recommendation can draw on user interactions and citation histories~\cite{ZhangScholarly}.
++CCQGen generates queries covering different concepts in a document and evaluates
++retrieval on DORIS-MAE and CSFCube~\cite{KangCCQGen}. For scientific reranking,
++CoRank uses compact document features for a coarse pass and fuller text for
++refinement~\cite{TianCoRank}. OpenScholar trains a passage reranker for
++literature synthesis~\cite{AsaiOpenScholar}. We evaluate both rerankers on
++the same candidate papers as our primary fine-tuned Llama.
+ 
+ \section{Methodology}
+ \label{sec:methodology}
+@@ -311,6 +321,12 @@
+ sample standard deviation across seeds. Retriever-specific results are retained
+ in Online Resource~1, Table~S11.
+ 
++For GTE we use the same parent identities at 10, 25 and 100 parents and the
++same three seeds. We train nine models and evaluate each final checkpoint on
++LitSearch and CSFCube. The 100-parent seed-3407 fit repeats the compact baseline
++in Section~\ref{sec:compact-training}. Parent selection is matched across model
++families. Each retains its own list construction, loss and training schedule.
++
+ \subsection{Leakage and overlap analysis}
+ 
+ All three datasets originate from scientific-paper corpora, so we explicitly
+@@ -453,8 +469,9 @@
+ $n$, rather than a fixed rank. We retain the released evaluator. Its dev aggregate
+ contains 24 cases; test is the equal-weight mean of the 26- and 24-case test
+ folds. Dev cases reappear in one test fold, so these aggregates are descriptive,
+-not independent evaluations. Paired inference instead pools all 50 cases into a
+-case-weighted mean and clusters by the 34 unique papers.
++not independent evaluations. Paired system comparisons pool all 50 cases into a case-weighted mean and
++cluster by the 34 unique papers. For GTE budget contrasts we also preserve
++the equal-fold weighting within each resample (Online Resource~1, Section~S18).
+ 
+ We use 10,000 paired bootstrap replicates for pointwise 95\% percentile confidence intervals (CIs)
+ and 10,000 two-sided sign-flip permutations with the plus-one correction.
+@@ -463,6 +480,9 @@
+ comparison family. The 12 LitSearch base--FT, six local-baseline, two
+ pool-augmentation and four CSFCube base--FT contrasts form separate families.
+ Compact-model comparisons use separate families detailed in Online Resource~1.
++For CoRank and OpenScholar, we adjust across the two primary endpoints within
++each baseline and dataset. Budget contrasts use a two-endpoint family within
++each model and dataset.
+ Tie-policy families are described in Section~\ref{sec:tie-sensitivity}.
+ Intervals are not multiplicity-adjusted and these tests
+ measure evaluation uncertainty conditional on retained checkpoints. Training-seed
+@@ -643,10 +663,15 @@
+ Online Resource~1, Table~S4 and Online Resource~1, Table~S11.
+ 
+ These results answer the title question narrowly. One hundred DORIS-MAE parent
+-queries are sufficient for the reported transfer, but the curve does not show
++queries are sufficient for the observed Llama transfer on LitSearch, but the curve does not show
+ that all 100 are necessary. Most measured gain appears with 10--25 parents.
+ Three seeds do not support a high-power equivalence test, and the best budget
+ depends on whether the objective is deeper recall or early ranking quality.
++
++At matched parent budgets, increasing GTE's training set from 25 to 100
++parents raises mean R@20 by 0.11 percentage points on LitSearch and 6.23
++points on CSFCube (95\% CI 2.96 to 10.37 for CSFCube). Online Resource~1,
++Section~S18 gives the two-model LitSearch curves and the paired budget contrasts.
+ 
+ \subsection{Parent-grouped hyperparameter selection}
+ \label{sec:grouped-hpo}
+@@ -827,7 +852,10 @@
+ LitSearch title-abstract inputs, frozen pools and metric code as our models.
+ Their native interfaces differ: RankZephyr uses RankLLM sliding windows with
+ context size 4096, window size 20 and stride 10; Qwen3-Reranker-8B uses a local
+-score-based endpoint. Table~\ref{tab:open-reranker-baselines} compares the systems.
++score-based endpoint. We ran CoRank with released Llama 3.1 8B Instruct on
++Qwen3's top 100 and ran the released OpenScholar reranker on all three pools.
++We paired their new predictions with saved results from the primary 100-parent,
++seed-3407 fine-tuned Llama. Table~\ref{tab:open-reranker-baselines} compares the systems.
+ 
+ \begin{table}[htbp]
+ 
+@@ -841,10 +869,18 @@
+ Reranker & Retriever & R@20 & R@5 & nDCG@20 \\
+ \hline
+ \multicolumn{5}{l}{\textit{Retrieval only}} \\
++- & BM25  & 57.9 & 43.8 & 40.5 \\
+ - & GRIT  & 80.0 & 69.1 & 62.1 \\
+ - & Qwen3 & 80.5 & 69.0 & 62.9 \\
+ \hline
+ \multicolumn{5}{l}{\textit{Reranking on the same frozen candidate pools}} \\
++OpenScholar & BM25 & 67.1 & 56.1 & 50.9 \\
++OpenScholar & GRIT & 75.7 & 60.1 & 54.6 \\
++OpenScholar & Qwen3 & 76.4 & 61.0 & 55.4 \\
++CoRank (Llama 8B) & Qwen3 & 79.2 & 58.8 & 56.0 \\
++Primary Llama 8B FT & BM25 & 66.2 & 51.4 & 47.8 \\
++Primary Llama 8B FT & GRIT & 79.4 & 67.6 & 62.6 \\
++Primary Llama 8B FT & Qwen3 & 79.5 & 68.4 & 63.4 \\
+ RankZephyr & GRIT  & 81.1 & 69.5 & 64.4 \\
+ RankZephyr & Qwen3 & 81.5 & 69.4 & 65.1 \\
+ Qwen3-Reranker-8B & GRIT  & 80.2 & 60.2 & 54.0 \\
+@@ -870,6 +906,15 @@
+ difference from Qwen3-Reranker-8B remains significant. Full paired results are
+ in Online Resource~1, Table~S8.
+ 
++With Qwen3 retrieval, primary Llama FT exceeds CoRank by 7.43 points in
++nDCG@20 ($p_{\mathrm H}=.0002$). Their R@20 scores differ by only 0.25 points
++($p_{\mathrm H}=.882$), and retrieval alone has higher R@20 than either.
++Against OpenScholar, the Llama nDCG@20 difference reverses across retrievers:
++OpenScholar leads on BM25, while Llama leads on both dense pools. Averaged
++within query over the three pools, Llama leads by 4.29 points in nDCG@20
++($p_{\mathrm H}=.0004$) and 1.97 in R@20 ($p_{\mathrm H}=.088$).
++Online Resource~1, Section~S17 reports the paired intervals and CoRank stage audit.
++
+ \subsection{External GPT-4o reference comparison}
+ \label{supp:gpt4o}
+ 
+@@ -1127,8 +1172,12 @@
+ against published baselines by Mysore et al.~\cite{Mysore}. Gemma 3 27B FT outperforms fabs\_tfidfcbow200 and
+ has higher R@20 than UnSimCSE-BERT, with approximately matching nDCG\%@20,
+ but remains below SPECTER-ID. We interpret this as cross-benchmark transfer,
+-not a new state of the art. These external artifacts lack matched per-case
+-outputs, so the comparisons do not receive paired intervals or tests.
++not a new state of the art. For the Mysore et al. baselines, we used the aggregate
++scores in their Table~3. We also ran CoRank and OpenScholar on the same 50 cases
++as primary Llama FT. OpenScholar scores higher than Llama and CoRank on both official endpoints.
++Its pooled nDCG\%@20 advantage over Llama is 6.25 points ($p_{\mathrm H}=.027$).
++Neither endpoint distinguishes Llama and CoRank after adjustment
++(Online Resource~1, Section~S17).
+ 
+ \begin{table}[htbp]
+ 
+@@ -1142,6 +1191,12 @@
+ \hline
+ Method & R@20 & nDCG\%@20 \\
+ \hline
++\multicolumn{3}{l}{\textit{Matched evaluation}} \\
++Primary Llama 3.1 8B FT & 0.374 & 0.374 \\
++CoRank (Llama 3.1 8B) & 0.320 & 0.418 \\
++OpenScholar & 0.396 & 0.437 \\
++\hline
++\multicolumn{3}{l}{\textit{Reference comparison}} \\
+ fabs\_tfidfcbow200 & 0.231 & 0.314 \\
+ UnSimCSE-BERT      & 0.344 & 0.426 \\
+ Gemma 3 27B FT (ours) & 0.389 & 0.425 \\
+@@ -1151,7 +1206,7 @@
+ \end{adjustbox}
+ 
+ 
+-\caption{Comparison with published CSFCube test baselines from Mysore et al.~\cite{Mysore} (Table 3), aggregated across facets. Published baseline percentages are expressed as decimals}
++\caption{CSFCube test results aggregated across facets. Primary Llama FT, CoRank and OpenScholar use the same 50 query--facet cases. The reference rows compare primary Gemma FT with published baselines from Mysore et al.~\cite{Mysore} (Table 3). Published baseline percentages are expressed as decimals}
+ \label{tab:csfcube-external-baselines}
+ \end{table}
+ 
+@@ -1275,8 +1330,9 @@
+ \section{Discussion and Limitations}
+ \label{sec:discussion}
+ The experiments support data-efficient adaptation, with several qualifications.
+-The learning curve covers one representative model and three seeds. Its early
+-plateau does not establish a universally minimal budget. The matched controls
++The learning curves cover Llama and GTE on LitSearch and GTE on CSFCube,
++with three seeds. Parent count, aspect examples and optimizer updates vary
++together. The early LitSearch plateau does not establish a universally minimal budget. The matched controls
+ support aspect-level supervision, while an independent benefit from distinct
+ pool augmentation is not established. The historical and reconstructed cohorts
+ must remain separate and the compact-model comparison does not isolate total
+@@ -1312,14 +1368,19 @@
+ human-authored parent queries. Matched controls support aspect-level supervision,
+ but do not establish an independent benefit from distinct-pool augmentation.
+ 
+-For Llama 3.1 8B, most observed improvement appears with 10--25 parents.
+-Among the tested
+-budgets, 100 gives the highest mean R@20, while 25 gives the highest R@5 and
++For Llama 3.1 8B on LitSearch, most observed improvement appears with 10--25 parents.
++Among the tested budgets, 100 gives the highest mean R@20, while 25 gives the highest R@5 and
+ nDCG@20. Thus, 100 parents suffice for the observed transfer but are not shown
+-to be necessary. Transfer evidence is stronger on LitSearch than CSFCube.
++to be necessary. On all three LitSearch pools, primary Llama FT improves on base Llama
++in both R@20 and nDCG@20. Both gains remain significant after Holm correction.
++On CSFCube, only the R@20 gain remains significant.
+ 
+ The compact GTE baseline shows that competitive scientific reranking does not
+-require a large generative model. 
++require a large generative model. Its R@20 gain from 25 to 100 parents is
++larger on CSFCube than on LitSearch.
++With Qwen3 retrieval, primary Llama FT has higher LitSearch nDCG@20 than CoRank.
++It also exceeds OpenScholar on average across the three retrievers.
++On CSFCube, OpenScholar has higher nDCG\%@20 than both primary Llama FT and CoRank.
+ Larger-model and GPT-4o comparisons remain
+ configuration-dependent, and early ranking quality is an important limitation.
+ 
+--- a/article_supplement.tex
++++ b/article_supplement.tex
+@@ -42,7 +42,7 @@
+ \medskip
+ {\large Are 100 Queries Enough? Small-Data Adaptation of Open LLMs for Scientific Reranking\par}
+ \medskip
+-Knowledge and Information Systems
++Journal of Intelligent Information Systems
+ \end{center}
+ \noindent\textbf{Authors:} Andrei-R\u{a}zvan Joldea; Andrei-\cb{S}tefan Bulzan; Bogdan Morariu;
+ Diana Cern\u{a}zanu-Gl\u{a}van; Cosmin Cern\u{a}zanu-Gl\u{a}van.\\
+@@ -50,7 +50,9 @@
+ Universitatea Politehnica Timi\cb{s}oara, Timi\cb{s}oara, Romania.\\
+ \textbf{Corresponding author:} Cosmin Cern\u{a}zanu-Gl\u{a}van (\href{mailto:cosmin.cernazanu-glavan@upt.ro}{cosmin.cernazanu-glavan@upt.ro}).
+ 
+-This supplement preserves detailed methods and supporting experiments from the full manuscript. Results retain their original numerical values. References to the main article identify its tables and sections explicitly; all other references are internal to this supplement.
++This supplement documents training, evaluation and paired comparisons. Sections~S17
++and S18 describe the scientific rerankers and the matched parent-budget study.
++References to the main article are identified explicitly.
+ 
+ \FloatBarrier
+ \section{Implementation and reproducibility record}
+@@ -1552,6 +1554,175 @@
+ 
+ \FloatBarrier
+ 
++\section{Scientific rerankers on matched candidate pools}
++\label{supp:scientific-rerankers}
++
++We ran fresh inference for CoRank~\cite{TianCoRank} and the released
++OpenScholar reranker~\cite{AsaiOpenScholar}. We compared both with our
++primary DORIS-MAE Llama 3.1 8B Instruct (100 parents, LoRA seed 3407,
++learning rate $10^{-5}$), using its saved LitSearch rankings and CSFCube
++per-case scores. The Llama budget checkpoints and the parent-grouped refit are
++separate fits. On LitSearch, systems shared the 597 queries and the ordered top
++100 papers within each retriever. The 50 CSFCube cases comprised 6,244 pairs
++from 34 source papers. Facets selected pools and judgments. Each query consisted
++of the paper title and abstract without an explicit facet instruction.
++
++\paragraph{CoRank.}
++We used the authors' Form~3 code (commit \texttt{3217d8d}). Qwen3-8B
++extracted compact document features and Contriever embedded text for feature
++selection. Released Llama 3.1 8B Instruct ranked each pool using these features
++and reranked the first 20 papers using title and abstract. On LitSearch we used
++Qwen3 retrieval alone. CSFCube pools ranged from 88 to 253 papers.
++Local vLLM decoding used temperature 0.1, top-$p$ 0.95 and a 500-token
++output limit. The ranker used seed 42. The completion request omitted a seed,
++following the authors' client.
++
++The upstream prompt permits a long-list response with as few as ten IDs.
++The parser promotes valid IDs and preserves input order among the other
++candidates. Fewer than 20 IDs were promoted on 558/597 LitSearch and 49/50
++CSFCube coarse passes. Of all coarse replies, 31 and 6 respectively promoted
++zero IDs, and 16 and 5 reached the output limit. The accompanying reply-review
++CSV contains a stratified sample of 40 and 17 replies, respectively, with raw
++text and finish reasons to distinguish valid short lists from parsing failures.
++On LitSearch, nDCG@20 was 62.89\% in retrieval order, 32.80\% after the coarse
++pass and 55.95\% after refinement. On CSFCube, nDCG\%@20 at those stages
++was 25.28\%, 39.13\% and 41.80\%. Refinement preserved top-20 membership,
++so coarse and final R@20 were identical within each dataset.
++
++Separately, we rescored the authors' released Contriever/Llama final predictions
++on their 256-query LitSearch cohort, recovering 25.985\% nDCG@10 and 31.211\%
++R@10. Only nine queries share top-20 membership between the released depth-50
++Form~3 file and final predictions. These files verify the final metrics but
++leave the input to the native fine pass unresolved.
++
++\paragraph{OpenScholar.}
++We applied the released scientific passage cross-encoder
++(\texttt{OpenSciLM/OpenScholar\_Reranker}, revision \texttt{f371d9d}) to
++paper titles and abstracts. It scored 59,700 pairs for each of BM25, GRIT and
++Qwen3 and 6,244 pairs on CSFCube. We used FP32, a 512-token pair limit,
++longest-first truncation and descending raw logits, preserving input order
++on ties. LitSearch candidates used a 300-word prefix. On CSFCube we retained
++the generative harness's abstract-sentence-list formatting. GTE joins abstract
++sentences and uses a 1,024-token pair limit. Thus formatting and token limits
++affect the text each model sees within a shared pool. The experiment evaluates
++transfer of OpenScholar's passage reranker to paper ranking.
++
++\paragraph{Paired inference.}
++Table~\ref{tab:revision-external-tests} reports primary Llama FT minus each
++baseline. For OpenScholar on LitSearch, we average the three retriever differences
++within each query before resampling. CoRank uses Qwen3 alone. For CSFCube,
++paired effects weight the 50 cases equally, with all facets of a source paper
++resampled or sign-flipped together. Official test scores in the main article
++weight the two folds equally. Pointwise intervals use 10,000 bootstrap draws.
++Two-sided sign-flip tests use 10,000 draws and Holm adjustment over the two
++endpoints within each baseline and dataset.
++
++\begin{table}[htbp]
++\centering\footnotesize
++\setlength{\tabcolsep}{4pt}
++\begin{tabular}{llrrr}
++\toprule
++Dataset and baseline & Metric & Difference & 95\% CI & $p_{\mathrm H}$ \\
++\midrule
++LitSearch, CoRank & R@20 & $+0.25$ & $[-2.09,+2.51]$ & $0.8823$ \\
++ & nDCG@20 & $+7.43$ & $[+4.86,+9.98]$ & $0.0002$ \\
++LitSearch, OpenScholar & R@20 & $+1.97$ & $[-0.27,+4.19]$ & $0.0880$ \\
++ & nDCG@20 & $+4.29$ & $[+2.13,+6.44]$ & $0.0004$ \\
++CSFCube, CoRank & R@20 & $+5.34$ & $[-3.63,+15.66]$ & $0.2909$ \\
++ & nDCG\%@20 & $-4.32$ & $[-9.18,+0.99]$ & $0.2422$ \\
++CSFCube, OpenScholar & R@20 & $-2.11$ & $[-8.71,+4.62]$ & $0.5499$ \\
++ & nDCG\%@20 & $-6.25$ & $[-10.91,-1.64]$ & $0.0272$ \\
++\bottomrule
++\end{tabular}
++\caption{Paired differences in percentage points. Positive values favor primary Llama FT. Intervals are pointwise and $p_{\mathrm H}$ is Holm-adjusted.}
++\label{tab:revision-external-tests}
++\end{table}
++\FloatBarrier
++
++\section{Matched supervision budgets for GTE and Llama}
++\label{supp:matched-budgets}
++
++We reconstructed the category-balanced parent selections from the Llama
++training notebook. We mapped selected parents to frozen GTE lists by aspect,
++query, category, candidate IDs and grades. With 10 parents, seeds 42, 2026
++and 3407 used 432, 441 and 480 lists. With 25 they used 1,044, 1,218 and
++1,167. Each full-budget fit used 4,494 lists (224,882 query--document pairs).
++Each GTE fit started from the ranking-pretrained model (\texttt{204bdd4}).
++We trained all parameters for two epochs using LambdaLoss at 20, learning
++rate $2\times10^{-5}$ and gradient accumulation over eight lists. Optimizer
++steps ranged from 108 to 120 at 10 parents and 262 to 306 at 25 parents.
++All full-budget runs used 1,124 steps. We evaluated each final checkpoint on
++LitSearch and CSFCube. The 100-parent seed-3407 fit repeated the historical
++configuration. Its released and adapted model rankings matched all 12
++corresponding historical files after line-ending normalization.
++
++Table~\ref{tab:revision-budget-means} gives the GTE scores. The Llama curve
++uses the retained budget runs (Tables~\ref{tab:parent-budget-main}
++and~\ref{tab:parent-budget-detailed}). Figure~\ref{fig:matched-budget-curves}
++compares absolute scores and gains over the released checkpoints on LitSearch.
++
++\begin{table}[htbp]
++\centering\footnotesize
++\setlength{\tabcolsep}{4pt}
++\begin{tabular}{llrrrr}
++\toprule
++Cohort & Metric & 0 parents & 10 & 25 & 100 \\
++\midrule
++LitSearch, BM25 & R@20 & $71.70$ & $71.76\pm0.19$ & $71.87\pm0.00$ & $71.65\pm0.10$ \\
++ & nDCG@20 & $58.61$ & $58.59\pm0.10$ & $58.62\pm0.05$ & $58.46\pm0.08$ \\
++LitSearch, GRIT & R@20 & $82.28$ & $82.26\pm0.26$ & $82.59\pm0.17$ & $82.70\pm0.13$ \\
++ & nDCG@20 & $64.36$ & $64.67\pm0.16$ & $64.94\pm0.04$ & $64.72\pm0.10$ \\
++LitSearch, Qwen3 & R@20 & $81.78$ & $82.30\pm0.16$ & $82.55\pm0.43$ & $82.98\pm0.08$ \\
++ & nDCG@20 & $64.26$ & $64.77\pm0.11$ & $64.96\pm0.09$ & $65.01\pm0.05$ \\
++LitSearch, mean & R@20 & $78.59$ & $78.77\pm0.20$ & $79.00\pm0.16$ & $79.11\pm0.07$ \\
++ & nDCG@20 & $62.41$ & $62.68\pm0.11$ & $62.84\pm0.04$ & $62.73\pm0.02$ \\
++CSFCube, test & R@20 & $54.39$ & $55.15\pm1.27$ & $55.24\pm1.45$ & $61.47\pm0.37$ \\
++ & nDCG\%@20 & $58.60$ & $60.41\pm0.34$ & $60.57\pm0.38$ & $61.54\pm0.09$ \\
++\bottomrule
++\end{tabular}
++\caption{GTE scores in percent. Adapted entries give the mean and sample standard deviation over three seeds. The LitSearch mean weights all three retrievers equally. The CSFCube test result weights the two official folds equally.}
++\label{tab:revision-budget-means}
++\end{table}
++
++\begin{figure}[htbp]
++\centering
++\manuscriptfigure[width=\linewidth]{repo/results/revision_study/litsearch_budget_curves.png}
++\caption{LitSearch performance at matched parent budgets. The top panels show absolute
++percentages and the bottom panels show changes in percentage points from each released
++model. Points average BM25, GRIT and Qwen3 over the same 597 queries. Bars show one
++sample standard deviation across three fitted seeds. Only Llama has 50- and 75-parent runs}
++\label{fig:matched-budget-curves}
++\end{figure}
++
++For Table~\ref{tab:revision-budget-tests} we average paired differences across
++seeds within each case and, on LitSearch, across retrievers within each query.
++For CSFCube we resample the 34 source papers and recompute each fold mean
++before averaging the two fold means in every draw. Sign flips operate on whole
++papers. Intervals describe evaluation-case uncertainty conditional on these
++fits. The LitSearch GTE contrast was specified in the study protocol.
++The Llama contrast is exploratory and CSFCube is a secondary transfer analysis.
++
++\begin{table}[htbp]
++\centering\footnotesize
++\setlength{\tabcolsep}{4pt}
++\begin{tabular}{llrrr}
++\toprule
++Dataset and model & Metric & Difference & 95\% CI & $p_{\mathrm H}$ \\
++\midrule
++LitSearch, GTE & R@20 & $+0.11$ & $[-0.38,+0.60]$ & $1.0000$ \\
++ & nDCG@20 & $-0.11$ & $[-0.59,+0.36]$ & $1.0000$ \\
++LitSearch, Llama & R@20 & $+0.44$ & $[-0.30,+1.18]$ & $0.2542$ \\
++ & nDCG@20 & $-0.70$ & $[-1.31,-0.09]$ & $0.0560$ \\
++CSFCube, GTE & R@20 & $+6.23$ & $[+2.96,+10.37]$ & $0.0002$ \\
++ & nDCG\%@20 & $+0.97$ & $[+0.15,+1.82]$ & $0.0329$ \\
++\bottomrule
++\end{tabular}
++\caption{Change from 25 to 100 parents, in percentage points. Each model and dataset forms a two-endpoint Holm family. Intervals are pointwise.}
++\label{tab:revision-budget-tests}
++\end{table}
++\FloatBarrier
++
++
+ \bibliography{references}
+ 
+ \end{document}
+--- a/references.bib
++++ b/references.bib
+@@ -238,3 +238,41 @@
+   howpublished = {arXiv preprint arXiv:2512.14982},
+   doi = {10.48550/arXiv.2512.14982}
+ }
++
++@inproceedings{TianCoRank,
++  author = {Tian, Runchu and Xu, Xueqiang and Jin, Bowen and Kang, SeongKu and Han, Jiawei},
++  title = {{CoRank}: {LLM}-Based Compact Reranking with Document Features for Scientific Retrieval},
++  booktitle = {Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining, Volume 2},
++  year = {2026},
++  pages = {12114--12125},
++  doi = {10.1145/3770855.3818844}
++}
++
++@article{AsaiOpenScholar,
++  author = {Asai, Akari and He, Jacqueline and Shao, Rulin and others},
++  title = {Synthesizing scientific literature with retrieval-augmented language models},
++  journal = {Nature},
++  volume = {650},
++  year = {2026},
++  pages = {857--863},
++  doi = {10.1038/s41586-025-10072-4}
++}
++
++@inproceedings{KangCCQGen,
++  author = {Kang, SeongKu and Jin, Bowen and Kweon, Wonbin and Zhang, Yu and Lee, Dongha and Han, Jiawei and Yu, Hwanjo},
++  title = {Improving Scientific Document Retrieval with Concept Coverage-based Query Set Generation},
++  booktitle = {Proceedings of the Eighteenth ACM International Conference on Web Search and Data Mining},
++  year = {2025},
++  pages = {895--904},
++  doi = {10.1145/3701551.3703544}
++}
++
++@article{ZhangScholarly,
++  author = {Zhang, Zitong and Patra, Braja Gopal and Yaseen, Ashraf and Zhu, Jie and Sabharwal, Rachit and Roberts, Kirk and Cao, Tru and Wu, Hulin},
++  title = {Scholarly recommendation systems: a literature survey},
++  journal = {Knowledge and Information Systems},
++  year = {2023},
++  volume = {65},
++  pages = {4433--4478},
++  doi = {10.1007/s10115-023-01901-x}
++}
